@@ -1,4 +1,5 @@
 from fastapi import FastAPI
+from fastapi.middleware.cors import CORSMiddleware
 from contextlib import asynccontextmanager
 from app.core.config import settings
 from app.api.api_v1 import api_router
@@ -29,6 +30,16 @@ app = FastAPI(
     description="Backend API untuk LokalBoost AI",
     version="1.0.0",
     lifespan=lifespan  # Menggunakan lifespan manager
+)
+
+# --- CORS Configuration ---
+# Allow frontend to access the API
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=["http://localhost:3000", "http://localhost:3001", "http://localhost:3002"],
+    allow_credentials=True,
+    allow_methods=["*"],
+    allow_headers=["*"],
 )
 
 
