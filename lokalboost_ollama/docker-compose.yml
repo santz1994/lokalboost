@@ -1,0 +1,67 @@
+version: '3.8'
+
+services:
+  # 1. Layanan API (FastAPI)
+  api:
+    build:
+      context: .
+      dockerfile: .docker/Dockerfile
+    container_name: lokalboost_ollama_api
+    env_file: .env
+    volumes:
+      - ./app:/app/app
+    ports:
+      - "8000:8000"
+    depends_on:
+      - db
+      - redis
+    command: ["uvicorn", "app.main:app", "--host", "0.0.0.0", "--port", "8000", "--reload"]
+    networks:
+      - lokalboost_network
+
+  # 2. Database (PostgreSQL)
+  db:
+    image: postgres:15
+    container_name: lokalboost_ollama_db
+    environment:
+      - POSTGRES_USER=${DB_USER}
+      - POSTGRES_PASSWORD=${DB_PASS}
+      - POSTGRES_DB=${DB_NAME}
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    networks:
+      - lokalboost_network
+
+  # 3. Cache / Message Broker (Redis)
+  redis:
+    image: redis:7
+    container_name: lokalboost_ollama_redis
+    ports:
+      - "6379:6379"
+    networks:
+      - lokalboost_network
+
+  # 4. Background Worker (Celery)
+  worker:
+    build:
+      context: .
+      dockerfile: .docker/Dockerfile
+    container_name: lokalboost_ollama_worker
+    env_file: .env
+    volumes:
+      - ./app:/app/app
+    depends_on:
+      - api
+      - redis
+    command: ["celery", "-A", "app.worker.celery_app", "worker", "--loglevel=info"]
+    networks:
+      - lokalboost_network
+
+volumes:
+  postgres_data:
+
+networks:
+  lokalboost_network:
+    driver: bridge
