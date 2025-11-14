@@ -13,13 +13,13 @@ const navigation = [
   { name: "Pengaturan", href: "/settings", icon: Settings },
 ];
 
-export function Sidebar() {
+export default function Sidebar() {
   const pathname = usePathname();
 
   return (
-    <div className="flex h-screen w-64 flex-col bg-gray-900">
+    <div className="flex h-screen w-64 flex-col bg-gray-900" suppressHydrationWarning>
       {/* Logo */}
-      <div className="flex h-16 items-center px-6">
+      <div className="flex h-16 items-center px-6" suppressHydrationWarning>
         <h1 className="text-xl font-bold text-white">
           LokalBoost AI
         </h1>

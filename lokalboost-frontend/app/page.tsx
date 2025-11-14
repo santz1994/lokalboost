@@ -21,7 +21,7 @@ const mockRecentReviews = [
     rating: 2,
     text: "Kemarin dateng jam 7 malam, ternyata es kopinya habis...",
     sentiment: "Negatif",
-    created_at: new Date(Date.now() - 86400000).toISOString(),
+    created_at: "2025-11-13T15:45:00+07:00",
   },
   {
     id: 2,
@@ -30,7 +30,7 @@ const mockRecentReviews = [
     rating: 3,
     text: "Hasilnya sih oke, tapi nunggu antriannya lama banget...",
     sentiment: "Campuran",
-    created_at: new Date(Date.now() - 345600000).toISOString(),
+    created_at: "2025-11-09T14:20:00+07:00",
   },
 ];
 

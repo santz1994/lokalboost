@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { Inter } from "next/font/google";
 import "./globals.css";
-import { Sidebar } from "@/components/layout/sidebar";
+import Sidebar from "@/components/layout/sidebar";
 import { Header } from "@/components/layout/header";
 
 const inter = Inter({ subsets: ["latin"] });
@@ -17,16 +17,16 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="id">
-      <body className={inter.className}>
-        <div className="flex h-screen overflow-hidden bg-gray-50">
+    <html lang="id" suppressHydrationWarning>
+      <body className={inter.className} suppressHydrationWarning>
+        <div className="flex h-screen overflow-hidden bg-gray-50" suppressHydrationWarning>
           {/* Sidebar */}
           <Sidebar />
           
           {/* Main Content */}
-          <div className="flex flex-1 flex-col overflow-hidden">
+          <div className="flex flex-1 flex-col overflow-hidden" suppressHydrationWarning>
             <Header />
-            <main className="flex-1 overflow-y-auto p-6">
+            <main className="flex-1 overflow-y-auto p-6" suppressHydrationWarning>
               {children}
             </main>
           </div>

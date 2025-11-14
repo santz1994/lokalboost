@@ -178,7 +178,7 @@ export default function ContentPage() {
 
         {/* Results */}
         <div className="space-y-4">
-          {drafts.length === 0 && !loading && (
+          {(!drafts || drafts.length === 0) && !loading && (
             <Card>
               <CardContent className="flex h-full min-h-[400px] items-center justify-center">
                 <div className="text-center text-gray-400">
@@ -201,7 +201,7 @@ export default function ContentPage() {
             </Card>
           )}
 
-          {drafts.map((draft, index) => (
+          {drafts && drafts.map((draft, index) => (
             <Card key={index}>
               <CardHeader>
                 <div className="flex items-center justify-between">

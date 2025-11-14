@@ -13,6 +13,7 @@ export default function ReviewsPage() {
   const [reply, setReply] = useState<{sentiment: string; keywords: string[]; draft_reply: string} | null>(null);
   const [copied, setCopied] = useState(false);
   const [formData, setFormData] = useState({
+    business_name: "",
     reviewer_name: "",
     rating: 5,
     review_text: "",
@@ -63,6 +64,20 @@ export default function ReviewsPage() {
           </CardHeader>
           <CardContent>
             <form onSubmit={handleSubmit} className="space-y-4">
+              <div>
+                <label className="mb-2 block text-sm font-semibold text-gray-900">
+                  Nama Bisnis <span className="text-red-500">*</span>
+                </label>
+                <Input
+                  placeholder="Contoh: Kopi Senja"
+                  value={formData.business_name}
+                  onChange={(e) =>
+                    setFormData({ ...formData, business_name: e.target.value })
+                  }
+                  required
+                />
+              </div>
+
               <div>
                 <label className="mb-2 block text-sm font-semibold text-gray-900">
                   Nama Reviewer <span className="text-red-500">*</span>
@@ -193,14 +208,18 @@ export default function ReviewsPage() {
                     <div>
                       <span className="text-sm font-medium text-gray-700">Kata Kunci:</span>
                       <div className="mt-2 flex flex-wrap gap-2">
-                        {reply.keywords.map((keyword, i) => (
-                          <span
-                            key={i}
-                            className="rounded-md bg-gray-100 px-2 py-1 text-xs text-gray-700"
-                          >
-                            {keyword}
-                          </span>
-                        ))}
+                        {reply.keywords && reply.keywords.length > 0 ? (
+                          reply.keywords.map((keyword, i) => (
+                            <span
+                              key={i}
+                              className="rounded-md bg-gray-100 px-2 py-1 text-xs text-gray-700"
+                            >
+                              {keyword}
+                            </span>
+                          ))
+                        ) : (
+                          <span className="text-sm text-gray-500">Tidak ada kata kunci</span>
+                        )}
                       </div>
                     </div>
                   </div>
